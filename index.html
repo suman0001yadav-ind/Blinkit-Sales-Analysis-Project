@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blinkit Sales Analysis</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="load">Parsing data…</div>
+<header>
+  <h1>blink<em>it</em><span>Sales Analysis</span></h1>
+  <nav role="tablist" aria-label="Sections" id="tabs">
+    <button role="tab" aria-selected="true" data-t="dash">Dashboard</button>
+    <button role="tab" aria-selected="false" data-t="story">Story</button>
+    <button role="tab" aria-selected="false" data-t="rep">Reports</button>
+    <button role="tab" aria-selected="false" data-t="met">Metrics</button>
+  </nav>
+</header>
+<main>
+  <div class="bar">
+    <div class="banner" id="banner" role="status"></div>
+    <input type="file" id="file" accept=".csv,text/csv" hidden>
+    <button class="btn" id="up">Upload CSV</button>
+  </div>
+  <div class="filters" id="filters">
+    <label>From<input type="date" id="f-from"></label>
+    <label>To<input type="date" id="f-to"></label>
+    <label>City<select id="f-city"></select></label>
+    <label>Category<select id="f-cat"></select></label>
+    <label>Payment<select id="f-pay"></select></label>
+    <button class="btn alt" id="reset">Reset</button>
+  </div>
+
+  <section class="sec on" id="dash">
+    <div class="kpis" id="kpis"></div>
+    <div class="grid" id="charts"></div>
+    <div class="card" id="heat-w" style="margin-top:12px"><h3>Order heatmap: weekday × hour (darker green = more orders)</h3><div class="tw"><table class="heat" id="heat" aria-label="Orders by weekday and hour"></table></div></div>
+  </section>
+
+  <section class="sec" id="story">
+    <div class="insights" id="insights"></div>
+    <div class="card"><h3>Recommendations</h3><ul class="rec" id="recs"></ul></div>
+    <div class="card" id="sim-w" style="margin-top:14px"><h3>What-if simulator: change discounts</h3>
+      <label style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">Discount change: <b id="sv">0</b> pts <input type="range" id="sim" min="-10" max="10" step="1" value="0" aria-label="Discount change in percentage points"></label>
+      <p id="simout"></p><small style="color:var(--mu)">Assumption: every extra discount point lifts order count by 1.5% (ELASTICITY in the code). A model, not a forecast.</small></div>
+  </section>
+
+  <section class="sec" id="rep">
+    <div class="bar">
+      <input type="search" id="q" placeholder="Search orders…" aria-label="Search orders">
+      <span style="flex:1"></span>
+      <button class="btn" id="dl">Download filtered CSV</button>
+      <button class="btn alt" id="pr">Print / Save as PDF</button>
+    </div>
+    <div class="card tw"><table id="tbl"></table><div class="pg" id="pg"></div></div>
+    <div class="two" id="sums"></div>
+  </section>
+
+  <section class="sec" id="met">
+    <div class="card" style="margin-bottom:14px"><h3>KPI definitions</h3><ul class="rec">
+      <li><b>Total revenue</b>: sum of order value for orders that are not cancelled.</li>
+      <li><b>Orders</b>: count of all orders in the current filter, including cancelled.</li>
+      <li><b>Avg order value</b>: total revenue ÷ non-cancelled orders.</li>
+      <li><b>Avg delivery time</b>: mean delivery minutes across orders that have one.</li>
+      <li><b>Delivered within 10 min</b>: share of timed orders delivered in under 10 minutes.</li>
+      <li><b>Avg rating</b>: mean of all customer ratings present.</li>
+    </ul></div>
+    <div class="card" id="dq"></div>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
