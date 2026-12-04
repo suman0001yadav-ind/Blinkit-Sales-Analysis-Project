@@ -9,12 +9,6 @@ This project was extracted from the uploaded `Blinkit Sales Analysis.html`.
 - `js/app.js` — dashboard logic, CSV parsing, filters, charts, reports and metrics
 - `Blinkit_Sales_Analysis_Original.html` — original single-file version
 
-## How to run
-
-1. Extract the ZIP file.
-2. Open the project folder in VS Code.
-3. Open `index.html` in a browser (or use the VS Code Live Server extension).
-
 ## External libraries
 
 The original project loads these libraries from CDN links in the HTML:
